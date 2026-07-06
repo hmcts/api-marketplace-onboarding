@@ -3,9 +3,12 @@ package uk.gov.hmcts.cp.config;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import uk.gov.hmcts.cp.openapi.api.ExamplesApi;
+import uk.gov.hmcts.cp.openapi.api.OnboardingApi;
 import uk.gov.hmcts.cp.openapi.api.RootApi;
 import uk.gov.hmcts.cp.openapi.model.ErrorResponse;
 import uk.gov.hmcts.cp.openapi.model.ExampleResponse;
+import uk.gov.hmcts.cp.openapi.model.OnboardingRequest;
+import uk.gov.hmcts.cp.openapi.model.OnboardingRequestResponse;
 import java.lang.reflect.Field;
 import java.time.Instant;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -31,6 +34,24 @@ class OpenApiObjectsTest {
     void generated_example_api_should_have_expected_methods() {
         assertThat(ExamplesApi.class).hasDeclaredMethods("getExampleByExampleId");
     }
+    @Test
+    void generated_onboarding_api_should_have_expected_methods() {
+        assertThat(OnboardingApi.class).hasDeclaredMethods("createOnboardingRequest");
+    }
+
+    @Test
+    void generated_onboarding_request_should_have_required_fields() {
+        assertThat(OnboardingRequest.class)
+            .hasDeclaredFields("name", "organisation", "email", "jobTitle", "phone",
+                               "apiRequested", "environment", "callVolume", "useCase");
+    }
+
+    @Test
+    void generated_onboarding_request_response_should_have_expected_fields() {
+        assertThat(OnboardingRequestResponse.class)
+            .hasDeclaredFields("requestId", "status", "submittedAt");
+    }
+
     @Test
     void generated_error_response_timestamp_should_be_instant() throws Exception {
         Field timestampField = ErrorResponse.class.getDeclaredField("timestamp");
